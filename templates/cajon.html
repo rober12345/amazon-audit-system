@@ -1,0 +1,332 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAJON AMAZON</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            margin:20px;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        .header{
+            border:1px solid black;
+            padding:15px;
+            margin-bottom:20px;
+        }
+
+        .row{
+            margin-bottom:10px;
+        }
+
+        label{
+            display:inline-block;
+            width:120px;
+            font-weight:bold;
+        }
+
+        input[type="text"],
+        input[type="date"]{
+            width:250px;
+            padding:5px;
+        }
+
+        table{
+            border-collapse:collapse;
+            width:100%;
+        }
+
+        th, td{
+            border:1px solid black;
+            padding:8px;
+        }
+
+        th{
+            background-color:#f0f0f0;
+        }
+
+        .section{
+            background-color:#d9ead3;
+            font-weight:bold;
+            text-align:center;
+        }
+
+        .buttons{
+            margin-top:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>CAJON AMAZON</h1>
+
+<form method="POST" action="/save_cajon">
+
+<div class="header">
+
+    <div class="row">
+        <label>MO:</label>
+        <input type="text" name="mo" required>
+    </div>
+
+    <div class="row">
+        <label>DIBUJO:</label>
+        <input type="text" name="dibujo" required>
+    </div>
+
+    <div class="row">
+        <label>REVISION:</label>
+        <input type="text" name="revision" required>
+    </div>
+
+    <div class="row">
+        <label>INSPECTOR:</label>
+        <input type="text" name="inspector" required>
+    </div>
+
+    <div class="row">
+        <label>FECHA:</label>
+        <input type="date" name="fecha" required>
+    </div>
+
+    <div class="row">
+        <label>CAJON #:</label>
+        <input type="text" name="serial_number" required>
+    </div>
+
+</div>
+
+<table>
+
+<tr>
+    <th>#</th>
+    <th>Checkpoint</th>
+    <th>OK</th>
+    <th>NOK</th>
+</tr>
+
+<tr class="section">
+    <td colspan="4">Panel Posterior</td>
+</tr>
+
+<tr>
+    <td>1</td>
+    <td>Soportes horizontales</td>
+    <td><input type="radio" name="cp1" value="OK" required></td>
+    <td><input type="radio" name="cp1" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>2</td>
+    <td>Dimension de union puerta y panel</td>
+    <td><input type="radio" name="cp2" value="OK" required></td>
+    <td><input type="radio" name="cp2" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>3</td>
+    <td>Tablitas internas</td>
+    <td><input type="radio" name="cp3" value="OK" required></td>
+    <td><input type="radio" name="cp3" value="NOK"></td>
+</tr>
+
+<tr class="section">
+    <td colspan="4">Paneles Laterales</td>
+</tr>
+
+<tr>
+    <td>4</td>
+    <td>Altura de paneles laterales</td>
+    <td><input type="radio" name="cp4" value="OK" required></td>
+    <td><input type="radio" name="cp4" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>5</td>
+    <td>Ancho de paneles laterales</td>
+    <td><input type="radio" name="cp5" value="OK" required></td>
+    <td><input type="radio" name="cp5" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>6</td>
+    <td>Tableta item 4</td>
+    <td><input type="radio" name="cp6" value="OK" required></td>
+    <td><input type="radio" name="cp6" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>7</td>
+    <td>Soportes horizontales</td>
+    <td><input type="radio" name="cp7" value="OK" required></td>
+    <td><input type="radio" name="cp7" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>8</td>
+    <td>GAP en tabletas laterales</td>
+    <td><input type="radio" name="cp8" value="OK" required></td>
+    <td><input type="radio" name="cp8" value="NOK"></td>
+</tr>
+
+<tr class="section">
+    <td colspan="4">Foam Interno</td>
+</tr>
+
+<tr>
+    <td>9</td>
+    <td>Componentes de foam completos</td>
+    <td><input type="radio" name="cp9" value="OK" required></td>
+    <td><input type="radio" name="cp9" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>10</td>
+    <td>Corte de foam de acuerdo spec</td>
+    <td><input type="radio" name="cp10" value="OK" required></td>
+    <td><input type="radio" name="cp10" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>11</td>
+    <td>Foams en posicion conforme plano</td>
+    <td><input type="radio" name="cp11" value="OK" required></td>
+    <td><input type="radio" name="cp11" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>12</td>
+    <td>Dimensiones criticas</td>
+    <td><input type="radio" name="cp12" value="OK" required></td>
+    <td><input type="radio" name="cp12" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>13</td>
+    <td>Forma pegado en las areas indicadas</td>
+    <td><input type="radio" name="cp13" value="OK" required></td>
+    <td><input type="radio" name="cp13" value="NOK"></td>
+</tr>
+
+<tr class="section">
+    <td colspan="4">Foam Externo</td>
+</tr>
+
+<tr>
+    <td>14</td>
+    <td>Componentes 12, 14 y 24 en posicion</td>
+    <td><input type="radio" name="cp14" value="OK" required></td>
+    <td><input type="radio" name="cp14" value="NOK"></td>
+</tr>
+
+<tr class="section">
+    <td colspan="4">Contra Broches</td>
+</tr>
+
+<tr>
+    <td>15</td>
+    <td>Posicion de contra broches</td>
+    <td><input type="radio" name="cp15" value="OK" required></td>
+    <td><input type="radio" name="cp15" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>16</td>
+    <td>Cantidad correcta de contrabroches</td>
+    <td><input type="radio" name="cp16" value="OK" required></td>
+    <td><input type="radio" name="cp16" value="NOK"></td>
+</tr>
+
+<tr class="section">
+    <td colspan="4">Impresion y Codigo de Barras</td>
+</tr>
+
+<tr>
+    <td>17</td>
+    <td>Impresion correcta y legible</td>
+    <td><input type="radio" name="cp17" value="OK" required></td>
+    <td><input type="radio" name="cp17" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>18</td>
+    <td>Impresion en la posicion correcta</td>
+    <td><input type="radio" name="cp18" value="OK" required></td>
+    <td><input type="radio" name="cp18" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>19</td>
+    <td>Sello HT</td>
+    <td><input type="radio" name="cp19" value="OK" required></td>
+    <td><input type="radio" name="cp19" value="NOK"></td>
+</tr>
+
+<tr>
+    <td>20</td>
+    <td>Etiqueta de codigo de barras colocada y en posicion correcta</td>
+    <td><input type="radio" name="cp20" value="OK" required></td>
+    <td><input type="radio" name="cp20" value="NOK"></td>
+</tr>
+
+</table>
+
+<br>
+
+<label>Overall Audit Result:</label>
+<input type="text" id="audit_result" name="audit_result" readonly>
+
+<div class="buttons">
+    <button type="submit">SAVE</button>
+
+    <a href="/">
+        <button type="button">HOME</button>
+    </a>
+</div>
+
+</form>
+
+<script>
+
+function calculateResult() {
+
+    let result = "GOOD";
+
+    for (let i = 1; i <= 20; i++) {
+
+        let nok = document.querySelector(
+            'input[name="cp' + i + '"][value="NOK"]'
+        );
+
+        if (nok && nok.checked) {
+            result = "BAD";
+            break;
+        }
+    }
+
+    document.getElementById("audit_result").value = result;
+}
+
+document
+.querySelectorAll('input[type="radio"]')
+.forEach(radio => {
+    radio.addEventListener("change", calculateResult);
+});
+
+</script>
+
+</body>
+</html>
+```

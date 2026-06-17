@@ -1,0 +1,353 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMPA AMAZON</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+.header{
+    border:1px solid black;
+    padding:15px;
+    margin-bottom:20px;
+}
+
+.row{
+    margin-bottom:10px;
+}
+
+label{
+    display:inline-block;
+    width:120px;
+    font-weight:bold;
+}
+
+input[type="text"],
+input[type="date"]{
+    width:250px;
+    padding:5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,
+td{
+    border:1px solid black;
+    padding:8px;
+}
+
+th{
+    background-color:#d9d9d9;
+    text-align:center;
+}
+
+.section td{
+    background-color:#d9ead3;
+    font-weight:bold;
+    text-align:center;
+    font-size:18px;
+}
+
+td:nth-child(1){
+    width:50px;
+    text-align:center;
+}
+
+td:nth-child(2){
+    width:70%;
+}
+
+td:nth-child(3),
+td:nth-child(4){
+    width:100px;
+    text-align:center;
+}
+
+input[type="radio"]{
+    width:auto;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    margin-right:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>RAMPA AMAZON</h1>
+
+<form method="POST" action="/save_rampa">
+
+<div class="header">
+
+    <div class="row">
+        <label>MO:</label>
+        <input type="text" name="mo" required>
+    </div>
+
+    <div class="row">
+        <label>DIBUJO:</label>
+        <input type="text" name="dibujo" required>
+    </div>
+
+    <div class="row">
+        <label>REVISION:</label>
+        <input type="text" name="revision" required>
+    </div>
+
+    <div class="row">
+        <label>INSPECTOR:</label>
+        <input type="text" name="inspector" required>
+    </div>
+
+    <div class="row">
+        <label>FECHA:</label>
+        <input type="date" name="fecha" required>
+    </div>
+
+    <div class="row">
+        <label>RAMPA #:</label>
+        <input type="text" name="serial_number" required>
+    </div>
+
+</div>
+
+<table>
+
+<tr>
+<th>#</th>
+<th>Checkpoint</th>
+<th>OK</th>
+<th>NOK</th>
+</tr>
+
+<tr class="section">
+<td colspan="4">Estructura Rampa</td>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Altura total de rampa en los dos lados</td>
+<td><input type="radio" name="cp1" value="OK" required></td>
+<td><input type="radio" name="cp1" value="NOK"></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Grosor en inicio de rampa</td>
+<td><input type="radio" name="cp2" value="OK" required></td>
+<td><input type="radio" name="cp2" value="NOK"></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Altura de barrotes vs travesaños</td>
+<td><input type="radio" name="cp3" value="OK" required></td>
+<td><input type="radio" name="cp3" value="NOK"></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Alineacion de travesaños</td>
+<td><input type="radio" name="cp4" value="OK" required></td>
+<td><input type="radio" name="cp4" value="NOK"></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Barrotes reforzados</td>
+<td><input type="radio" name="cp5" value="OK" required></td>
+<td><input type="radio" name="cp5" value="NOK"></td>
+</tr>
+
+<tr class="section">
+<td colspan="4">Contra Broches</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Dimensiones de contra broches</td>
+<td><input type="radio" name="cp6" value="OK" required></td>
+<td><input type="radio" name="cp6" value="NOK"></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Tornilleria en contra broches</td>
+<td><input type="radio" name="cp7" value="OK" required></td>
+<td><input type="radio" name="cp7" value="NOK"></td>
+</tr>
+
+<tr class="section">
+<td colspan="4">Barrote Guia y Tratamientos</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Sello HT</td>
+<td><input type="radio" name="cp8" value="OK" required></td>
+<td><input type="radio" name="cp8" value="NOK"></td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>Posicion de barrotes guia</td>
+<td><input type="radio" name="cp9" value="OK" required></td>
+<td><input type="radio" name="cp9" value="NOK"></td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Desbaste en barrotes guias</td>
+<td><input type="radio" name="cp10" value="OK" required></td>
+<td><input type="radio" name="cp10" value="NOK"></td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>Fieltros en barrotes guias</td>
+<td><input type="radio" name="cp11" value="OK" required></td>
+<td><input type="radio" name="cp11" value="NOK"></td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>Aplicación de fieltros</td>
+<td><input type="radio" name="cp12" value="OK" required></td>
+<td><input type="radio" name="cp12" value="NOK"></td>
+</tr>
+
+<tr class="section">
+<td colspan="4">Ensamble de Metales</td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>Dimensiones criticas en metales</td>
+<td><input type="radio" name="cp13" value="OK" required></td>
+<td><input type="radio" name="cp13" value="NOK"></td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>Presencia de metales</td>
+<td><input type="radio" name="cp14" value="OK" required></td>
+<td><input type="radio" name="cp14" value="NOK"></td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>Tornilleria en metales</td>
+<td><input type="radio" name="cp15" value="OK" required></td>
+<td><input type="radio" name="cp15" value="NOK"></td>
+</tr>
+
+<tr>
+<td>16</td>
+<td>Tipo de tornillos en metales</td>
+<td><input type="radio" name="cp16" value="OK" required></td>
+<td><input type="radio" name="cp16" value="NOK"></td>
+</tr>
+
+<tr>
+<td>17</td>
+<td>Alineacion metales-inicio de rampa</td>
+<td><input type="radio" name="cp17" value="OK" required></td>
+<td><input type="radio" name="cp17" value="NOK"></td>
+</tr>
+
+<tr>
+<td>18</td>
+<td>Metal de la rampa #11 al borde del metal #8</td>
+<td><input type="radio" name="cp18" value="OK" required></td>
+<td><input type="radio" name="cp18" value="NOK"></td>
+</tr>
+
+<tr class="section">
+<td colspan="4">Impresión y Codigo de Barras</td>
+</tr>
+
+<tr>
+<td>19</td>
+<td>Impresión completa y legible</td>
+<td><input type="radio" name="cp19" value="OK" required></td>
+<td><input type="radio" name="cp19" value="NOK"></td>
+</tr>
+
+<tr>
+<td>20</td>
+<td>Etiqueta de codigo de barras colocado y en la posicion correcta</td>
+<td><input type="radio" name="cp20" value="OK" required></td>
+<td><input type="radio" name="cp20" value="NOK"></td>
+</tr>
+
+</table>
+
+<br>
+
+<label>Overall Audit Result:</label>
+<input type="text" id="audit_result" readonly>
+
+<br><br>
+
+<button type="submit">SAVE</button>
+
+<a href="/">
+    <button type="button">HOME</button>
+</a>
+
+</form>
+
+<script>
+
+function calculateResult() {
+
+    let result = "GOOD";
+
+    for(let i=1;i<=20;i++){
+
+        let nok = document.querySelector(
+            'input[name="cp'+i+'"][value="NOK"]'
+        );
+
+        if(nok && nok.checked){
+            result = "BAD";
+            break;
+        }
+    }
+
+    document.getElementById("audit_result").value = result;
+}
+
+document
+.querySelectorAll('input[type="radio"]')
+.forEach(radio=>{
+    radio.addEventListener("change",calculateResult);
+});
+
+</script>
+
+</body>
+</html>
+```

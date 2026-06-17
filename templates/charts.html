@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AMAZON AUDIT DASHBOARD</title>
+
+<style>
+
+body{
+    font-family:Arial, sans-serif;
+    margin:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+.filter-box{
+    width:500px;
+    margin:auto;
+    border:1px solid #ccc;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:30px;
+}
+
+.row{
+    margin-bottom:15px;
+}
+
+label{
+    display:inline-block;
+    width:80px;
+    font-weight:bold;
+}
+
+input[type="date"]{
+    padding:5px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+}
+
+.dashboard{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.card{
+    border:1px solid black;
+    border-radius:10px;
+    padding:20px;
+    width:220px;
+    text-align:center;
+    box-shadow:2px 2px 5px #999;
+}
+
+.card h2{
+    margin:0;
+    font-size:18px;
+}
+
+.card p{
+    font-size:30px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.good{
+    background:#d9ead3;
+}
+
+.bad{
+    background:#f4cccc;
+}
+
+.yield{
+    background:#cfe2f3;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid black;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#d9d9d9;
+}
+
+.home-btn{
+    padding:10px 20px;
+    font-size:16px;
+}
+
+.date-range{
+    text-align:center;
+    color:blue;
+    margin-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>AMAZON AUDIT DASHBOARD</h1>
+
+<div class="filter-box">
+
+<form method="GET" action="/charts">
+
+    <div class="row">
+        <label>FROM:</label>
+        <input
+            type="date"
+            name="from_date"
+            value="{{ from_date }}"
+            required>
+    </div>
+
+    <div class="row">
+        <label>TO:</label>
+        <input
+            type="date"
+            name="to_date"
+            value="{{ to_date }}"
+            required>
+    </div>
+
+    <div class="row">
+        <button type="submit">
+            GENERATE DASHBOARD
+        </button>
+    </div>
+
+</form>
+
+</div>
+
+{% if show_dashboard %}
+
+<div class="date-range">
+
+    <h3>
+        Date Range:
+        {{ from_date }}
+        →
+        {{ to_date }}
+    </h3>
+
+</div>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h2>TOTAL AUDITS</h2>
+        <p>{{ total_audits }}</p>
+    </div>
+
+    <div class="card good">
+        <h2>GOOD</h2>
+        <p>{{ total_good }}</p>
+    </div>
+
+    <div class="card bad">
+        <h2>BAD</h2>
+        <p>{{ total_bad }}</p>
+    </div>
+
+    <div class="card yield">
+        <h2>OVERALL YIELD</h2>
+        <p>{{ overall_yield }}%</p>
+    </div>
+
+</div>
+
+<h2>Product Summary</h2>
+
+<table>
+
+<tr>
+    <th>Product</th>
+    <th>Total Audits</th>
+    <th>GOOD</th>
+    <th>BAD</th>
+    <th>Yield %</th>
+</tr>
+
+{% for p in products %}
+
+<tr>
+
+    <td>{{ p.product }}</td>
+
+    <td>{{ p.total }}</td>
+
+    <td class="good">
+        {{ p.good }}
+    </td>
+
+    <td class="bad">
+        {{ p.bad }}
+    </td>
+
+    <td>
+        {{ p.yield }}%
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+<br><br>
+
+<br><br>
+
+<h2>Top 10 Worst Checkpoints (Pareto)</h2>
+
+<table>
+
+<tr>
+    <th>Rank</th>
+    <th>Checkpoint</th>
+    <th>NOK Qty</th>
+</tr>
+
+{% for item in pareto %}
+
+<tr>
+
+    <td>{{ loop.index }}</td>
+
+    <td style="text-align:left">
+        {{ item.checkpoint }}
+    </td>
+
+    <td class="bad">
+        {{ item.qty }}
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+
+
+
+<a href="/">
+    <button class="home-btn">
+        HOME
+    </button>
+</a>
+
+</body>
+
+</html>
